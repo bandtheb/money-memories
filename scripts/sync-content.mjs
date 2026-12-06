@@ -161,6 +161,7 @@ const existingByTitle = new Map(
 );
 
 const usedSlugs = new Set();
+const usedPriors = new Set();
 const fromFeed = [];
 
 for (const block of feed.items) {
@@ -168,7 +169,10 @@ for (const block of feed.items) {
   const enclosure = readAttr(block, 'enclosure', 'url');
   if (!title) continue;
 
-  const prior = existingByTitle.get(normalizeTitle(title));
+  // A rerun can share its title with the original; only the first match reuses the saved entry.
+  let prior = existingByTitle.get(normalizeTitle(title));
+  if (prior && usedPriors.has(prior)) prior = undefined;
+  if (prior) usedPriors.add(prior);
   let slug = prior?.slug || slugify(title) || `episode-${fromFeed.length + 1}`;
   while (usedSlugs.has(slug)) slug = `${slug}-2`;
   usedSlugs.add(slug);
@@ -192,9 +196,8 @@ for (const block of feed.items) {
 }
 
 // Keep older episodes the feed no longer lists.
-const inFeed = new Set(fromFeed.map((ep) => normalizeTitle(ep.title)));
 const olderOnly = (existing?.episodes ?? []).filter(
-  (ep) => !inFeed.has(normalizeTitle(ep.title)) && !usedSlugs.has(ep.slug),
+  (ep) => !usedPriors.has(ep) && !usedSlugs.has(ep.slug),
 );
 
 const episodes = [...fromFeed, ...olderOnly].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -217,7 +220,13 @@ const content = {
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(content, null, 2));
 
-const added = fromFeed.filter((ep) => !existingByTitle.has(normalizeTitle(ep.title))).length;
+const added = episodes.length - (existing?.episodes?.length ?? 0);
+const ids = new Set(episodes.map((ep) => ep.id));
+const slugs = new Set(episodes.map((ep) => ep.slug));
+if (ids.size !== episodes.length || slugs.size !== episodes.length) {
+  console.error('Duplicate episode ids or slugs; refusing to write.');
+  process.exit(1);
+}
 console.log(
   `Synced ${episodes.length} episodes (${added} new, latest: ${episodes[0]?.date} "${episodes[0]?.title}") and kept ${content.blogPosts.length} blog posts.`,
 );
