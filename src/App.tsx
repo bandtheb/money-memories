@@ -9,6 +9,7 @@ import BlogPage from './pages/BlogPage';
 import WorkWithMePage from './pages/WorkWithMePage';
 import EpisodePage from './pages/EpisodePage';
 import ClipsSection from './components/ClipsSection';
+import NewsletterPage from './pages/NewsletterPage';
 
 export default function App() {
   const parsedRoute = useHashRoute();
@@ -28,6 +29,7 @@ export default function App() {
             <ClipsSection full />
           </div>
         )}
+        {route === 'newsletter' && <NewsletterPage />}
         {route === 'blog' && <BlogPage />}
         {route === 'work-with-me' && <WorkWithMePage />}
       </main>

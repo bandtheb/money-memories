@@ -13,6 +13,7 @@ export default function Header({ route }: HeaderProps) {
     Home: 'home',
     About: 'about',
     Clips: 'clips',
+    Newsletter: 'newsletter',
     FAQ: 'faq',
     Blog: 'blog',
     'Work With Me': 'work-with-me',

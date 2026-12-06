@@ -17,6 +17,7 @@ export const navLinks = [
   { label: 'Home', href: routeHref('home') },
   { label: 'About', href: routeHref('about') },
   { label: 'Clips', href: routeHref('clips') },
+  { label: 'Newsletter', href: routeHref('newsletter') },
   { label: 'FAQ', href: routeHref('faq') },
   { label: 'Blog', href: routeHref('blog') },
   { label: 'Work With Me', href: routeHref('work-with-me') },

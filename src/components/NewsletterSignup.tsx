@@ -7,7 +7,7 @@ export const BEEHIIV_EMBED_CODE = `<script async src="https://subscribe-forms.be
 
 const NEWSLETTER_URL = 'https://bearandthebull.beehiiv.com/subscribe';
 
-function BeehiivEmbed({ code }: { code: string }) {
+export function BeehiivEmbed({ code }: { code: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

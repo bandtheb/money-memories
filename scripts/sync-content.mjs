@@ -21,6 +21,8 @@ const FEED_URLS = process.env.FEED_URL ? [process.env.FEED_URL] : [
   'https://feeds.lpm.org/moneymemoriespodcast',
   'https://www.lpm.org/podcast/money-memories/rss.xml',
 ];
+const NEWSLETTER_FEED_URL =
+  process.env.NEWSLETTER_FEED_URL || 'https://rss.beehiiv.com/feeds/R4QfWKnY7u.xml';
 const DEFAULT_IMAGE =
   'https://moneymemoriespodcast.com/images/money-memories-logo.png';
 
@@ -141,12 +143,40 @@ function loadExisting() {
   }
 }
 
+async function fetchNewsletterIssues() {
+  try {
+    const res = await fetch(NEWSLETTER_FEED_URL, {
+      headers: { 'User-Agent': 'MoneyMemoriesSiteSync/1.0 (+https://moneymemoriespodcast.com)' },
+    });
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    const xml = await res.text();
+    const issues = (xml.match(/<item\b[\s\S]*?<\/item>/g) ?? [])
+      .map((block) => ({
+        title: decode(readTag(block, 'title')),
+        link: decode(readTag(block, 'link')),
+        date: isoDate(decode(readTag(block, 'pubDate'))),
+        excerpt: decode(readTag(block, 'description')),
+        image: readAttr(block, 'enclosure', 'url'),
+      }))
+      .filter((issue) => issue.title && issue.link);
+    console.log(`Newsletter feed: ${issues.length} issues`);
+    return issues.length ? issues : null;
+  } catch (err) {
+    console.warn(`Newsletter feed failed: ${err.message}`);
+    return null;
+  }
+}
+
 const existing = loadExisting();
+const newsletterIssues = (await fetchNewsletterIssues()) ?? existing?.newsletterIssues ?? [];
 const feed = await fetchFeed();
 
 if (!feed) {
   if (existing) {
     console.warn('Could not read the podcast feed. Keeping the current episode list.');
+    if (newsletterIssues.length) {
+      writeFileSync(OUT, JSON.stringify({ ...existing, newsletterIssues }, null, 2));
+    }
     process.exit(0);
   }
   console.error('Could not read the podcast feed and there is no saved episode list.');
@@ -215,6 +245,7 @@ const content = {
   recentEpisodes: episodes.slice(1, 5),
   episodes,
   blogPosts: existing?.blogPosts ?? [],
+  newsletterIssues,
 };
 
 mkdirSync(dirname(OUT), { recursive: true });
@@ -228,5 +259,5 @@ if (ids.size !== episodes.length || slugs.size !== episodes.length) {
   process.exit(1);
 }
 console.log(
-  `Synced ${episodes.length} episodes (${added} new, latest: ${episodes[0]?.date} "${episodes[0]?.title}") and kept ${content.blogPosts.length} blog posts.`,
+  `Synced ${episodes.length} episodes (${added} new, latest: ${episodes[0]?.date} "${episodes[0]?.title}") ${newsletterIssues.length} newsletter issues, and kept ${content.blogPosts.length} blog posts.`,
 );

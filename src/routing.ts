@@ -1,4 +1,4 @@
-export type Route = 'home' | 'about' | 'faq' | 'blog' | 'work-with-me' | 'clips' | 'episode';
+export type Route = 'home' | 'about' | 'faq' | 'blog' | 'work-with-me' | 'clips' | 'newsletter' | 'episode';
 
 export interface ParsedRoute {
   route: Route;
@@ -22,6 +22,8 @@ export function parseRoute(hash: string): ParsedRoute {
       return { route: 'faq' };
     case 'episodes':
       return { route: 'home' };
+    case 'newsletter':
+      return { route: 'newsletter' };
     case 'clips':
       return { route: 'clips' };
     case 'blog':

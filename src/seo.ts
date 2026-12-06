@@ -65,6 +65,11 @@ export const PAGE_META: Record<StaticRoute, { title: string; description: string
     description:
       'Meet Ilona Limonta-Volkova, host of Money Memories — an NPR-distributed podcast making money conversations less taboo through stories of culture, identity and finance.',
   },
+  newsletter: {
+    title: 'Newsletter | Money Memories',
+    description:
+      'Subscribe to the free Bear and the Bull newsletter from Money Memories host Ilona Limonta-Volkova: new episodes, clips, and sharp takes on fintech, investing and personal finance.',
+  },
   clips: {
     title: 'Clips | Money Memories Podcast',
     description:

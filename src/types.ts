@@ -19,6 +19,14 @@ export interface BlogPost {
   excerpt: string;
 }
 
+export interface NewsletterIssue {
+  title: string;
+  link: string;
+  date: string;
+  excerpt: string;
+  image: string;
+}
+
 export interface SiteContent {
   syncedAt: string;
   site: {
@@ -34,4 +42,5 @@ export interface SiteContent {
   recentEpisodes: Episode[];
   episodes: Episode[];
   blogPosts: BlogPost[];
+  newsletterIssues?: NewsletterIssue[];
 }
