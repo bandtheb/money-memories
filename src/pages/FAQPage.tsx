@@ -2,7 +2,7 @@ import { FAQ_ITEMS } from '../seo';
 import { routeHref } from '../routing';
 
 const LISTEN_LINKS = [
-  { label: 'NPR', href: 'https://www.lpm.org/podcast/money-memories' },
+  { label: 'NPR', href: 'https://www.npr.org/podcasts/947650726/money-memories' },
   {
     label: 'Apple Podcasts',
     href: 'https://podcasts.apple.com/us/podcast/money-memories/id1522819765',

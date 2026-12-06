@@ -1,6 +1,13 @@
 import { siteContent } from '../config';
 
-const FEATURED_IN = ['NPR', 'Forbes', 'Entrepreneur', "Reader's Digest", 'Business Insider', 'MarketWatch'];
+const FEATURED_IN = [
+  { name: 'NPR', logo: './logos/npr.svg', height: 26 },
+  { name: 'Forbes', logo: './logos/forbes.svg', height: 28 },
+  { name: 'Entrepreneur', logo: './logos/entrepreneur.svg', height: 26 },
+  { name: "Reader's Digest", logo: './logos/readersdigest.svg', height: 42 },
+  { name: 'Business Insider', logo: './logos/businessinsider.svg', height: 18 },
+  { name: 'MarketWatch', logo: './logos/marketwatch.svg', height: 22 },
+];
 
 export default function Hero() {
   const episodeCount = siteContent.episodes.length;
@@ -63,8 +70,10 @@ export default function Hero() {
       <section className="featured-in" aria-label="As featured in">
         <p className="featured-in-label">Host featured in</p>
         <ul className="featured-in-list">
-          {FEATURED_IN.map((name) => (
-            <li key={name}>{name}</li>
+          {FEATURED_IN.map((pub) => (
+            <li key={pub.name}>
+              <img src={pub.logo} alt={pub.name} style={{ height: pub.height }} loading="lazy" />
+            </li>
           ))}
         </ul>
       </section>
