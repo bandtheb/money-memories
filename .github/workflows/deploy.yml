@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Every day at about 6:17 AM New York time, to pick up new podcast episodes.
+    - cron: '17 11 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,6 +32,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Pull latest episodes from the podcast feed
+        run: npm run sync
 
       - name: Build
         run: npm run build
