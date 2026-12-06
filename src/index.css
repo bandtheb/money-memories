@@ -1195,3 +1195,48 @@ h3 em,
   font-size: 16px;
   margin: 0 0 12px;
 }
+
+/* —— Newsletter —— */
+.newsletter {
+  width: var(--page-width);
+  margin: clamp(64px, 8vw, 104px) auto 0;
+}
+
+.newsletter-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(28px, 4vw, 52px);
+}
+
+.newsletter-copy h2 {
+  font-size: clamp(34px, 3.6vw, 48px);
+  margin: 14px 0 14px;
+}
+
+.newsletter-copy p:last-child {
+  margin: 0;
+  font-size: 18px;
+}
+
+.newsletter-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.newsletter-embed {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .newsletter-card {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-action {
+    justify-content: flex-start;
+  }
+}
