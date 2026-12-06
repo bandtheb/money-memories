@@ -1,9 +1,10 @@
 // Short video clips shown on the home page and the Clips page.
 // To add a clip: copy one entry, fill it in, and set ONE video source:
-//   youtubeId: the part after "shorts/" in a YouTube Shorts link, or
-//   videoUrl:  a direct .mp4 link from any video host.
+//   videoUrl:  a .mp4 file in public/clips (e.g. ./clips/my-clip.mp4) or a link from a video host, or
+//   youtubeId: the part after "shorts/" in a YouTube Shorts link.
 // Leave both empty and the card shows "Coming soon".
 // Set sponsored: true for any clip a brand paid for (shows a "Paid partnership" tag).
+// Clips are sorted newest first by date; clips with the same date keep the order below.
 
 export type ClipCategory = 'Fintech NerdCon' | 'Interviews' | 'Money tips';
 
@@ -16,45 +17,53 @@ export interface Clip {
   date: string; // YYYY-MM-DD
   youtubeId?: string;
   videoUrl?: string;
-  poster?: string; // optional thumbnail image path, e.g. ./images/clips/gil-akos.jpg
+  poster?: string;
+  description?: string;
   sponsored?: boolean;
   sponsorName?: string;
-  episodeSlug?: string; // link to the full episode, if there is one
-  sample?: boolean; // placeholder card, remove once real clips are in
+  episodeSlug?: string;
+  sample?: boolean;
 }
+
+const NERDCON = {
+  guest: 'Gil Akos, founder of Astra',
+  event: 'Fintech NerdCon 2026',
+  category: 'Fintech NerdCon' as ClipCategory,
+  date: '2026-11-18',
+};
 
 export const clips: Clip[] = [
   {
-    id: 'gil-akos-nerdcon-2026',
-    title: 'Live from Fintech NerdCon with Gil Akos',
-    guest: 'Gil Akos',
-    event: 'Fintech NerdCon 2026',
-    category: 'Fintech NerdCon',
-    date: '2026-11-18',
+    ...NERDCON,
+    id: 'gil-akos-money-offline',
+    title: 'Why money still works offline',
+    description: 'Why money is the last thing on the internet that still works offline.',
+    videoUrl: './clips/gil-akos-money-offline.mp4',
+    poster: './clips/gil-akos-money-offline.jpg',
   },
   {
-    id: 'sample-1',
-    title: 'Sample: a founder on their first paycheck',
-    guest: 'Guest name',
-    event: 'Fintech NerdCon 2026',
-    category: 'Fintech NerdCon',
-    date: '2026-11-18',
-    sample: true,
+    ...NERDCON,
+    id: 'gil-akos-ach-clock',
+    title: 'Trillions still move on 1970s rails',
+    description:
+      'How trillions still move on ACH, a 1970s batch clock, and why real-time payments could add 2% to US GDP.',
+    videoUrl: './clips/gil-akos-ach-clock.mp4',
+    poster: './clips/gil-akos-ach-clock.jpg',
   },
   {
-    id: 'sample-2',
-    title: 'Sample: what my parents taught me about debt',
-    guest: 'Guest name',
-    category: 'Interviews',
-    date: '2026-11-01',
-    sample: true,
+    ...NERDCON,
+    id: 'gil-akos-payments-cloud',
+    title: 'What a payments cloud actually does',
+    description: 'What a payments cloud does and how companies launch instant payments in 60 days.',
+    videoUrl: './clips/gil-akos-payments-cloud.mp4',
+    poster: './clips/gil-akos-payments-cloud.jpg',
   },
   {
-    id: 'sample-3',
-    title: 'Sample: one money habit in 60 seconds',
-    guest: 'Ilona Limonta-Volkova',
-    category: 'Money tips',
-    date: '2026-10-20',
-    sample: true,
+    ...NERDCON,
+    id: 'gil-akos-startup-advice',
+    title: 'There is no generic startup advice',
+    description: 'The only startup advice that matters: there is no generic startup advice.',
+    videoUrl: './clips/gil-akos-startup-advice.mp4',
+    poster: './clips/gil-akos-startup-advice.jpg',
   },
 ];

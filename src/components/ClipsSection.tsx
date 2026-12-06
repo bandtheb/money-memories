@@ -83,6 +83,7 @@ function ClipPlayer({ clip, onClose }: { clip: Clip; onClose: () => void }) {
             {clip.event ? ` · ${clip.event}` : ''}
           </p>
           <h3 className="clip-title">{clip.title}</h3>
+          {clip.description ? <p className="clip-description">{clip.description}</p> : null}
           {clip.sponsored ? (
             <p className="clip-disclosure">
               Paid partnership{clip.sponsorName ? ` with ${clip.sponsorName}` : ''}.
