@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 // "Subscribe" button that opens the newsletter's own signup page.
 export const BEEHIIV_EMBED_CODE = `<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="f5f823b7-e78d-44c7-bfb2-b0579ac02ad3"></script>`;
 
-const NEWSLETTER_URL = 'https://bearandthebull.beehiiv.com/subscribe';
+export const NEWSLETTER_URL = 'https://bearandthebull.beehiiv.com/subscribe';
 
 export function BeehiivEmbed({ code }: { code: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -49,7 +49,15 @@ export default function NewsletterSignup() {
         </div>
         <div className="newsletter-action">
           {hasEmbed ? (
-            <BeehiivEmbed code={BEEHIIV_EMBED_CODE} />
+            <div className="newsletter-embed-wrap">
+              <BeehiivEmbed code={BEEHIIV_EMBED_CODE} />
+              <p className="nl-popup-help">
+                Trouble signing up?{' '}
+                <a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer">
+                  Subscribe on beehiiv
+                </a>
+              </p>
+            </div>
           ) : (
             <a
               href={NEWSLETTER_URL}

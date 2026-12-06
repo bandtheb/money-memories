@@ -10,6 +10,7 @@ import WorkWithMePage from './pages/WorkWithMePage';
 import EpisodePage from './pages/EpisodePage';
 import ClipsSection from './components/ClipsSection';
 import NewsletterPage from './pages/NewsletterPage';
+import NewsletterPopup from './components/NewsletterPopup';
 
 export default function App() {
   const parsedRoute = useHashRoute();
@@ -34,6 +35,7 @@ export default function App() {
         {route === 'work-with-me' && <WorkWithMePage />}
       </main>
       <Footer />
+      <NewsletterPopup route={route} />
     </div>
   );
 }

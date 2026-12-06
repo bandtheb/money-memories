@@ -1404,3 +1404,138 @@ h3 em,
 .nav-links a.nav-cta {
   color: var(--white);
 }
+
+/* —— Newsletter popup —— */
+.newsletter-embed-wrap {
+  width: 100%;
+}
+
+.nl-popup-help {
+  font-size: 13px;
+  color: var(--green-muted);
+  margin: 10px 0 0;
+}
+
+.nl-popup-help a {
+  color: var(--green-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nl-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 30, 17, 0.55);
+  animation: nl-fade 0.25s ease;
+}
+
+.nl-popup-card {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: calc(100svh - 40px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(4, 30, 17, 0.25);
+  animation: nl-rise 0.3s ease;
+}
+
+.nl-popup-art {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(160deg, var(--green-deep), var(--green-accent));
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  min-height: 220px;
+}
+
+.nl-popup-art img {
+  width: 80%;
+  max-width: 200px;
+  filter: brightness(0) invert(1);
+}
+
+.nl-popup-body {
+  padding: clamp(28px, 4vw, 44px);
+}
+
+.nl-popup-body h2 {
+  font-size: clamp(36px, 4vw, 48px);
+  margin: 12px 0 12px;
+}
+
+.nl-popup-text {
+  margin: 0 0 22px;
+}
+
+.nl-popup-skip {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin-top: 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--green-muted);
+  cursor: pointer;
+}
+
+.nl-popup-skip:hover {
+  color: var(--green-deep);
+}
+
+.nl-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  appearance: none;
+  border: none;
+  background: var(--mint);
+  color: var(--green-deep);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes nl-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nl-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .nl-popup-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nl-popup-art {
+    min-height: 120px;
+    padding: 20px;
+  }
+
+  .nl-popup-art img {
+    max-width: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-popup,
+  .nl-popup-card {
+    animation: none;
+  }
+}
