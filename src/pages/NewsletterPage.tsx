@@ -10,20 +10,6 @@ function formatDate(iso: string) {
 
 const ARCHIVE_URL = 'https://bearandthebull.beehiiv.com/';
 
-const WHAT_YOU_GET = [
-  {
-    title: 'New episodes first',
-    body: 'Every new Money Memories conversation, with the moments worth hearing.',
-  },
-  {
-    title: 'Clips from the road',
-    body: 'Short takes from conferences and ecosystems most people never see.',
-  },
-  {
-    title: 'Sharp takes on money',
-    body: 'Fintech, investing, and personal finance, explained without the jargon.',
-  },
-];
 
 export default function NewsletterPage() {
   const issues = siteContent.newsletterIssues ?? [];
@@ -50,14 +36,6 @@ export default function NewsletterPage() {
             </a>
           )}
         </div>
-        <ul className="newsletter-perks">
-          {WHAT_YOU_GET.map((item) => (
-            <li key={item.title}>
-              <h2>{item.title}</h2>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ul>
         {issues.length === 0 ? (
           <p>
             <a href={ARCHIVE_URL} target="_blank" rel="noopener noreferrer" className="text-link">
