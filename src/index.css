@@ -1261,3 +1261,31 @@ h3 em,
     justify-content: flex-start;
   }
 }
+
+.featured-card-art--photo {
+  background-size: cover;
+  background-position: 40% 30%;
+}
+
+.featured-card-art--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to top, rgba(1, 46, 23, 0.75), rgba(1, 46, 23, 0) 55%);
+}
+
+.featured-card-art--photo .featured-card-num,
+.featured-card-art--photo .featured-card-badge {
+  position: relative;
+  z-index: 1;
+}
+
+.featured-card-art--photo .featured-card-badge {
+  position: absolute;
+}
+
+.featured-card-art--photo .featured-card-badge {
+  left: auto;
+  right: 14px;
+}

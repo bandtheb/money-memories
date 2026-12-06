@@ -1,6 +1,7 @@
 import { siteContent, getEpisodeNumber } from '../config';
 import { episodeHref } from '../routing';
 import type { Episode } from '../types';
+import { episodeImages } from '../data/episodeImages';
 
 function formatDate(iso: string) {
   const date = new Date(`${iso}T12:00:00`);
@@ -17,6 +18,7 @@ export default function FeaturedEpisode() {
   if (!episode) return null;
 
   const number = getEpisodeNumber(episode.id);
+  const photo = episodeImages[episode.slug];
 
   return (
     <section className="featured-episode" aria-labelledby="featured-episode-heading">
@@ -30,7 +32,11 @@ export default function FeaturedEpisode() {
         </p>
       </div>
       <a href={episodeHref(episode.slug)} className="featured-card">
-        <div className="featured-card-art" aria-hidden="true">
+        <div
+          className={`featured-card-art${photo ? ' featured-card-art--photo' : ''}`}
+          aria-hidden="true"
+          style={photo ? { backgroundImage: `url(${photo})` } : undefined}
+        >
           <span className="featured-card-badge">New</span>
           <span className="featured-card-num">No. {number}</span>
         </div>
