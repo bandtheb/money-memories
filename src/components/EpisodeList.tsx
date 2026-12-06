@@ -4,30 +4,38 @@ import { episodeHref } from '../routing';
 import type { Episode } from '../types';
 
 type SortOrder = 'newest' | 'oldest';
+const PAGE_SIZE = 12;
 
 function formatDate(iso: string) {
   const date = new Date(`${iso}T12:00:00`);
-  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-function truncate(text: string, max = 120) {
+function truncate(text: string, max = 170) {
   if (!text || text.length <= max) return text;
   return `${text.slice(0, max).trim()}…`;
 }
 
-function EpisodeCard({ episode, number }: { episode: Episode; number: number }) {
+function EpisodeRow({ episode, number }: { episode: Episode; number: number }) {
   return (
     <li className="episode-card">
       <a href={episodeHref(episode.slug)} className="episode-card-link">
-        <p className="episode-card-meta">
-          Episode {number}
-          {episode.duration ? ` · ${episode.duration}` : ''}
-        </p>
-        <h3 className="episode-card-title">{episode.title}</h3>
-        {episode.excerpt ? (
-          <p className="episode-card-excerpt">{truncate(episode.excerpt)}</p>
-        ) : null}
-        <p className="episode-card-date">{formatDate(episode.date)}</p>
+        <span className="episode-card-num" aria-hidden="true">
+          {String(number).padStart(3, '0')}
+        </span>
+        <div className="episode-card-body">
+          <p className="episode-card-meta">
+            Episode {number}
+            {episode.duration ? ` · ${episode.duration}` : ''} · {formatDate(episode.date)}
+          </p>
+          <h3 className="episode-card-title">{episode.title}</h3>
+          {episode.excerpt ? (
+            <p className="episode-card-excerpt">{truncate(episode.excerpt)}</p>
+          ) : null}
+        </div>
+        <span className="row-arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     </li>
   );
@@ -35,53 +43,52 @@ function EpisodeCard({ episode, number }: { episode: Episode; number: number }) 
 
 export default function EpisodeList() {
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
-
-  const episodeNumbers = useMemo(() => {
-    const numbers = new Map<number, number>();
-    siteContent.episodes.forEach((episode) => {
-      numbers.set(episode.id, getEpisodeNumber(episode.id));
-    });
-    return numbers;
-  }, []);
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   const episodes = useMemo(() => {
     const list = siteContent.episodes.slice(1);
-    if (sortOrder === 'oldest') {
-      list.reverse();
-    }
+    if (sortOrder === 'oldest') list.reverse();
     return list;
   }, [sortOrder]);
 
   return (
     <section id="episodes" className="episode-grid-section">
       <div className="section-heading section-heading-row">
-        <h2>All Episodes</h2>
+        <h2>
+          All <em>episodes</em>
+        </h2>
         <div className="episode-sort" role="group" aria-label="Sort episodes">
-          <button
-            type="button"
-            className={sortOrder === 'newest' ? 'active' : undefined}
-            onClick={() => setSortOrder('newest')}
-          >
-            Newest
-          </button>
-          <button
-            type="button"
-            className={sortOrder === 'oldest' ? 'active' : undefined}
-            onClick={() => setSortOrder('oldest')}
-          >
-            Oldest
-          </button>
+          {(['newest', 'oldest'] as SortOrder[]).map((order) => (
+            <button
+              key={order}
+              type="button"
+              className={sortOrder === order ? 'active' : undefined}
+              onClick={() => {
+                setSortOrder(order);
+                setVisible(PAGE_SIZE);
+              }}
+            >
+              {order === 'newest' ? 'Newest' : 'Oldest'}
+            </button>
+          ))}
         </div>
       </div>
       <ul className="episode-grid">
-        {episodes.map((episode) => (
-          <EpisodeCard
-            key={episode.id}
-            episode={episode}
-            number={episodeNumbers.get(episode.id) ?? 0}
-          />
+        {episodes.slice(0, visible).map((episode) => (
+          <EpisodeRow key={episode.id} episode={episode} number={getEpisodeNumber(episode.id)} />
         ))}
       </ul>
+      {visible < episodes.length ? (
+        <div className="load-more-wrap">
+          <button
+            type="button"
+            className="hero-btn hero-btn--soft"
+            onClick={() => setVisible((v) => v + PAGE_SIZE)}
+          >
+            Load more episodes ({episodes.length - visible} more)
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

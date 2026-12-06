@@ -21,26 +21,34 @@ export default function FeaturedEpisode() {
   return (
     <section className="featured-episode" aria-labelledby="featured-episode-heading">
       <div className="section-heading">
-        <h2 id="featured-episode-heading">Latest Episode</h2>
+        <h2 id="featured-episode-heading">
+          One place for <em>money stories</em>
+        </h2>
+        <p className="section-lede">
+          Founders, investors, and community leaders on their earliest money memories, and how
+          culture, family, and identity shaped everything after.
+        </p>
       </div>
-      <article className="featured-card">
+      <a href={episodeHref(episode.slug)} className="featured-card">
+        <div className="featured-card-art" aria-hidden="true">
+          <span className="featured-card-badge">New</span>
+          <span className="featured-card-num">No. {number}</span>
+        </div>
         <div className="featured-card-body">
           <p className="featured-card-meta">
-            Episode {number}
+            Latest episode
             {episode.duration ? ` · ${episode.duration}` : ''}
           </p>
-          <h3 className="featured-card-title">
-            <a href={episodeHref(episode.slug)}>{episode.title}</a>
-          </h3>
+          <h3 className="featured-card-title">{episode.title}</h3>
           {episode.excerpt ? (
-            <p className="featured-card-excerpt">{truncate(episode.excerpt, 280)}</p>
+            <p className="featured-card-excerpt">{truncate(episode.excerpt, 240)}</p>
           ) : null}
           <p className="featured-card-date">{formatDate(episode.date)}</p>
-          <a href={episodeHref(episode.slug)} className="featured-card-link">
-            Listen now →
-          </a>
         </div>
-      </article>
+        <span className="row-arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
     </section>
   );
 }
