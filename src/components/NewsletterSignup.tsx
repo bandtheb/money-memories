@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 // Paste the embed code from beehiiv (Subscribers > Subscribe forms > Get embed code)
 // between the backticks below. Until it's filled in, the section shows a
 // "Subscribe" button that opens the newsletter's own signup page.
-export const BEEHIIV_EMBED_CODE = ``;
+export const BEEHIIV_EMBED_CODE = `<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="f5f823b7-e78d-44c7-bfb2-b0579ac02ad3"></script>`;
 
 const NEWSLETTER_URL = 'https://bearandthebull.beehiiv.com/subscribe';
 
