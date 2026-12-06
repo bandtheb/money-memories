@@ -219,6 +219,7 @@ for (const block of feed.items) {
     link: decode(readTag(block, 'link')) || prior?.link || SITE.nprUrl,
     date: isoDate(decode(readTag(block, 'pubDate'))) || prior?.date || '',
     excerpt: description.length > 400 ? `${description.slice(0, 400).trim()}…` : description,
+    description,
     duration: formatDuration(decode(readTag(block, 'itunes:duration'))) || prior?.duration || '',
     audioFile: enclosure ? cleanEnclosureUrl(enclosure) : prior?.audioFile || '',
     image: readAttr(block, 'itunes:image', 'href') || prior?.image || channelImage,

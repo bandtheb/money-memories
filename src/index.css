@@ -1539,3 +1539,52 @@ h3 em,
     animation: none;
   }
 }
+
+/* —— Episode page extras —— */
+.episode-page-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+}
+
+.episode-page-subhead {
+  font-size: 28px;
+  margin: 8px 0 12px;
+}
+
+.episode-page-listen {
+  margin: 24px 0 0;
+}
+
+.episode-page-more {
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+
+.episode-page-more ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.episode-page-more li a {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.episode-page-more-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--green-ink);
+  margin-top: 4px;
+}
+
+.episode-page-more li a:hover .episode-page-more-title {
+  color: var(--green-accent);
+}

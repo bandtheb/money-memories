@@ -5,6 +5,7 @@ export interface Episode {
   link: string;
   date: string;
   excerpt: string;
+  description?: string;
   duration: string;
   audioFile: string;
   image: string;

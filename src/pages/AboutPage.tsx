@@ -6,7 +6,7 @@ export default function AboutPage() {
       </div>
       <div className="container page-content about-layout">
         <figure className="about-photo">
-          <img src="./images/about-host.jpg" alt="Ilona Limonta-Volkova" />
+          <img src="/images/about-host.jpg" alt="Ilona Limonta-Volkova" />
         </figure>
         <p className="about-name">Ilona Limonta-Volkova</p>
         <p className="page-lead about-intro">

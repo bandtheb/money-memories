@@ -1,12 +1,12 @@
 import { siteContent } from '../config';
 
 const FEATURED_IN = [
-  { name: 'NPR', logo: './logos/npr.svg', height: 26 },
-  { name: 'Forbes', logo: './logos/forbes.svg', height: 28 },
-  { name: 'Entrepreneur', logo: './logos/entrepreneur.svg', height: 26 },
-  { name: "Reader's Digest", logo: './logos/readersdigest.svg', height: 42 },
-  { name: 'Business Insider', logo: './logos/businessinsider.svg', height: 18 },
-  { name: 'MarketWatch', logo: './logos/marketwatch.svg', height: 22 },
+  { name: 'NPR', logo: '/logos/npr.svg', height: 26 },
+  { name: 'Forbes', logo: '/logos/forbes.svg', height: 28 },
+  { name: 'Entrepreneur', logo: '/logos/entrepreneur.svg', height: 26 },
+  { name: "Reader's Digest", logo: '/logos/readersdigest.svg', height: 42 },
+  { name: 'Business Insider', logo: '/logos/businessinsider.svg', height: 18 },
+  { name: 'MarketWatch', logo: '/logos/marketwatch.svg', height: 22 },
 ];
 
 export default function Hero() {
@@ -42,10 +42,10 @@ export default function Hero() {
 
           <div className="hero-collage">
             <figure className="hero-tile hero-tile--wide">
-              <img src="./images/about-host.jpg" alt="Host Ilona Limonta-Volkova" />
+              <img src="/images/about-host.jpg" alt="Host Ilona Limonta-Volkova" />
             </figure>
             <figure className="hero-tile">
-              <img src="./images/hero-host.jpg" alt="" />
+              <img src="/images/hero-host.jpg" alt="" />
             </figure>
             <div className="hero-stats">
               <div className="hero-stat">

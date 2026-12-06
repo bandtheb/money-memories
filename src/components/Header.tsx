@@ -34,7 +34,7 @@ export default function Header({ route }: HeaderProps) {
     <header className="site-header">
       <div className="site-header-inner">
         <a href={routeHref('home')} className="logo" aria-label="Money Memories home">
-          <img src="./images/money-memories-logo.png" alt="Money Memories" />
+          <img src="/images/money-memories-logo.png" alt="Money Memories" />
         </a>
         <nav className="site-nav" aria-label="Main">
           <ul id="mobile-nav" className={`nav-links${menuOpen ? ' nav-links--open' : ''}`}>
