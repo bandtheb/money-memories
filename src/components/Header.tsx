@@ -12,6 +12,7 @@ export default function Header({ route }: HeaderProps) {
   const linkRoute: Record<string, Route> = {
     Home: 'home',
     About: 'about',
+    Clips: 'clips',
     FAQ: 'faq',
     Blog: 'blog',
     'Work With Me': 'work-with-me',

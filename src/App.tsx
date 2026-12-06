@@ -8,6 +8,7 @@ import FAQPage from './pages/FAQPage';
 import BlogPage from './pages/BlogPage';
 import WorkWithMePage from './pages/WorkWithMePage';
 import EpisodePage from './pages/EpisodePage';
+import ClipsSection from './components/ClipsSection';
 
 export default function App() {
   const parsedRoute = useHashRoute();
@@ -22,6 +23,11 @@ export default function App() {
         {route === 'about' && <AboutPage />}
         {route === 'faq' && <FAQPage />}
         {route === 'episode' && episodeSlug ? <EpisodePage slug={episodeSlug} /> : null}
+        {route === 'clips' && (
+          <div className="subpage">
+            <ClipsSection full />
+          </div>
+        )}
         {route === 'blog' && <BlogPage />}
         {route === 'work-with-me' && <WorkWithMePage />}
       </main>
