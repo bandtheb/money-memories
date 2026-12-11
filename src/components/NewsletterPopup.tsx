@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BEEHIIV_EMBED_CODE, BeehiivEmbed, NEWSLETTER_URL } from './NewsletterSignup';
+import EmailSignupForm from './EmailSignupForm';
 import type { Route } from '../routing';
 
 const STORAGE_KEY = 'mm-newsletter-popup-dismissed';
@@ -67,20 +67,14 @@ export default function NewsletterPopup({ route }: { route: Route }) {
             investing. Free, straight to your inbox.
           </p>
           <div className="nl-popup-form">
-            {BEEHIIV_EMBED_CODE.trim() ? (
-              <BeehiivEmbed code={BEEHIIV_EMBED_CODE} />
-            ) : (
-              <a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer" className="hero-btn hero-btn--primary">
-                Subscribe for free →
-              </a>
-            )}
+            <EmailSignupForm
+              source="Popup"
+              onSuccess={() => {
+                rememberDismissal();
+                window.setTimeout(() => setOpen(false), 2500);
+              }}
+            />
           </div>
-          <p className="nl-popup-help">
-            Trouble signing up?{' '}
-            <a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer" onClick={rememberDismissal}>
-              Subscribe on beehiiv
-            </a>
-          </p>
           <button type="button" className="nl-popup-skip" onClick={close}>
             No thanks
           </button>

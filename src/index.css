@@ -1588,3 +1588,71 @@ h3 em,
 .episode-page-more li a:hover .episode-page-more-title {
   color: var(--green-accent);
 }
+
+/* Email signup (Google Form backed) */
+.signup-form {
+  width: 100%;
+  max-width: 460px;
+}
+
+.signup-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.signup-row {
+  display: flex;
+  gap: 8px;
+}
+
+.signup-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--green-ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  outline: none;
+}
+
+.signup-row input:focus {
+  border-color: var(--green-accent);
+  box-shadow: 0 0 0 3px var(--mint-strong);
+}
+
+.signup-row button {
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.signup-row button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.signup-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #b3261e;
+}
+
+.signup-success {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-deep);
+}
+
+@media (max-width: 520px) {
+  .signup-row {
+    flex-direction: column;
+  }
+}

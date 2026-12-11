@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BEEHIIV_EMBED_CODE, BeehiivEmbed, NEWSLETTER_URL } from '../components/NewsletterSignup';
+import EmailSignupForm from '../components/EmailSignupForm';
 import { siteContent } from '../config';
 
 function formatDate(iso: string) {
@@ -28,21 +28,7 @@ export default function NewsletterPage() {
       </div>
       <div className="container page-content">
         <div className="newsletter-page-form">
-          {BEEHIIV_EMBED_CODE.trim() ? (
-            <>
-              <BeehiivEmbed code={BEEHIIV_EMBED_CODE} />
-              <p className="nl-popup-help">
-                Trouble signing up?{' '}
-                <a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer">
-                  Subscribe on beehiiv
-                </a>
-              </p>
-            </>
-          ) : (
-            <a href={`${ARCHIVE_URL}subscribe`} target="_blank" rel="noopener noreferrer" className="hero-btn hero-btn--primary">
-              Subscribe for free →
-            </a>
-          )}
+          <EmailSignupForm source="Newsletter page" />
         </div>
         {issues.length === 0 ? (
           <p>
