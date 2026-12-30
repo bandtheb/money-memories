@@ -67,6 +67,43 @@ for (const { path } of paths) write(path, pageHtml(path));
 // The old WordPress episode archive lived at /podcast/; send it to the episode list.
 write('/podcast/', pageHtml('/').replace('</head>', '    <meta http-equiv="refresh" content="0; url=/#episodes" />\n  </head>'));
 
+// Other old WordPress addresses that Google still visits. GitHub Pages can't send real 301s,
+// so each one gets a tiny page with an instant refresh, which Google treats as a permanent move.
+// /cart/ and /sample-page/ are left out on purpose: nothing replaced them, so 404 is right.
+const REDIRECTS = {
+  '/home/': '/',
+  '/podcast-season/season-01/': '/#episodes',
+  '/2021/02/': '/#episodes',
+  '/2026/01/': '/#episodes',
+  '/category/student-loans/': '/blog/',
+  '/category/retirement/': '/blog/',
+  '/an-introduction-to-common-banks-in-north-america/': '/blog/',
+  '/como-invertir-tu-401k/': '/blog/',
+  '/podcast/from-nigeria-to-wall-street-a-journey-of-resilience-and-financial-freedom-archive-episode/feed/':
+    '/podcast/from-nigeria-to-wall-street-a-journey-of-resilience-and-financial-freedom-archive-episode/',
+};
+
+const livePaths = new Set(paths.map(({ path }) => path));
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  const target = to.split('#')[0];
+  if (livePaths.has(from)) throw new Error(`Redirect ${from} would overwrite a real page.`);
+  if (!livePaths.has(target)) throw new Error(`Redirect ${from} points to a missing page: ${to}`);
+  write(
+    from,
+    `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Page moved | Money Memories</title>
+    <meta http-equiv="refresh" content="0; url=${esc(to)}" />
+    <link rel="canonical" href="${esc(SITE_URL + target)}" />
+  </head>
+  <body><p>This page has moved. <a href="${esc(to)}">Continue to Money Memories</a>.</p></body>
+</html>
+`,
+  );
+}
+
 // GitHub Pages serves this for any address that doesn't exist.
 writeFileSync(join(dist, '404.html'), pageHtml('/404/'));
 
