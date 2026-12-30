@@ -58,7 +58,6 @@ export default function NewsletterPopup({ route }: { route: Route }) {
           <img src="/images/money-memories-logo.png" alt="" />
         </div>
         <div className="nl-popup-body">
-          <p className="hero-eyebrow">The Bear and the Bull newsletter</p>
           <h2 id="nl-popup-title">
             Never miss a <em>beat</em>
           </h2>
